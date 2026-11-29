@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import { hayCreditosParaLlamar } from "@/lib/creditos";
 
 // ⚙️ AJUSTÁ TUS LÍMITES ACÁ CUANDO QUIERAS:
 const MAX_LLAMADAS_POR_DISPOSITIVO = 2; // Llamadas gratis por celular/navegador
@@ -92,6 +93,18 @@ export async function POST(request) {
       return NextResponse.json(
         { error: "Faltan datos obligatorios del chico." },
         { status: 400 }
+      );
+    }
+
+    // Tope de gasto: si casi no quedan créditos en ElevenLabs, no arrancamos
+    if (!(await hayCreditosParaLlamar(apiKey))) {
+      return NextResponse.json(
+        {
+          error:
+            "¡Papá Noel está muy ocupado envolviendo regalos ahora mismo! Probá de nuevo en unos días.",
+          codigo: "SIN_CUPO",
+        },
+        { status: 429 }
       );
     }
 
