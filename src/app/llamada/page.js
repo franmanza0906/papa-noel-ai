@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useConversation, ConversationProvider } from "@elevenlabs/react";
 import EncuestaFeedback from "./EncuestaFeedback";
 import CertificadoNinoBueno from "./CertificadoNinoBueno";
+import AgendarNochebuena from "../AgendarNochebuena";
 
 const COPOS = [
   { left: "8%", size: 4, dur: "11s", delay: "0s" },
@@ -424,6 +425,11 @@ function ContenidoLlamada() {
             <p className="text-xs leading-relaxed text-[#6B655E]">
               ¿Grabaste la reacción? Subila con #PapaNoelEnVivo 🎥
             </p>
+
+            <AgendarNochebuena
+              titulo="📅 ¿Que vuelva a llamar en Nochebuena?"
+              texto="Agendá un recordatorio el 24 a las 21 h y Papá Noel llama justo antes de salir con el trineo."
+            />
 
             <button
               onClick={() => router.push("/")}

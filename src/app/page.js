@@ -514,6 +514,9 @@ export default function HomePage() {
               Packs de llamadas
             </Link>
           )}
+          <Link href="/como-hacer-que-papa-noel-llame" className="underline underline-offset-2 hover:text-[#163829]">
+            Guía paso a paso
+          </Link>
           <Link href="/privacidad" className="underline underline-offset-2 hover:text-[#163829]">
             Privacidad y seguridad
           </Link>
