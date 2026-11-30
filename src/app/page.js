@@ -517,6 +517,9 @@ export default function HomePage() {
           <Link href="/como-hacer-que-papa-noel-llame" className="underline underline-offset-2 hover:text-[#163829]">
             Guía paso a paso
           </Link>
+          <Link href="/carta-a-papa-noel" className="underline underline-offset-2 hover:text-[#163829]">
+            Carta para imprimir
+          </Link>
           <Link href="/privacidad" className="underline underline-offset-2 hover:text-[#163829]">
             Privacidad y seguridad
           </Link>

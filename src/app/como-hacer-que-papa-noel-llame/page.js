@@ -61,7 +61,7 @@ const MOMENTOS = [
   },
   {
     titulo: "Después de escribir la carta",
-    texto: "Ideal para que le cuente qué pidió. Papá Noel lo anota sin prometer nada.",
+    texto: "Ideal para que le cuente qué pidió. Papá Noel lo anota sin prometer nada. Si todavía no la escribieron, hay una carta para imprimir más abajo.",
   },
   {
     titulo: "En Nochebuena, antes de las 12",
@@ -162,6 +162,12 @@ export default function GuiaPage() {
           ))}
         </div>
         <AgendarNochebuena className="mt-4" />
+        <Link
+          href="/carta-a-papa-noel"
+          className="mt-3 block rounded-2xl border border-[#E5DBC9] bg-white px-4 py-3.5 text-sm font-bold text-[#163829] transition hover:bg-[#F4F8F5]"
+        >
+          ✉️ Carta a Papá Noel para imprimir →
+        </Link>
 
         <h2 className="mt-10 font-serif text-2xl font-semibold text-[#163829]">
           ¿Es seguro para los chicos?
