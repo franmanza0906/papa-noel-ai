@@ -13,6 +13,11 @@ const SECCIONES = [
       "El nombre, la edad, la forma de tratarlo, el acento y los secretos opcionales se usan solo para personalizar esa llamada. Se guardan en tu navegador mientras dura la llamada y se borran al terminar.",
   },
   {
+    titulo: "Llamadas enviadas por WhatsApp",
+    texto:
+      "Si mandás la llamada a otra familia, el nombre y los secretos viajan dentro del link (después del #), una parte que nunca llega a nuestro servidor. Solo lo puede leer quien tenga el link, así que mandalo solo a quien corresponda.",
+  },
+  {
     titulo: "La voz",
     texto:
       "La conversación se procesa en tiempo real con la tecnología de voz de ElevenLabs. Configuramos el servicio para que no guarde el audio de las llamadas ni conserve las conversaciones.",
