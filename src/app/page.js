@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import SeccionesInfo from "./SeccionesInfo";
 import { PACKS, formatearPrecio } from "@/lib/packs";
+import { armarLinkRegalo } from "@/lib/regalo";
 
 // Precio de referencia del cartel: lo que sale cada llamada en el pack más chico
 const PACK_REFERENCIA = PACKS[0];
@@ -86,6 +87,30 @@ export default function HomePage() {
       cancelado = true;
     };
   }, []);
+
+  // Regalar la llamada: arma un link con los datos y lo manda por WhatsApp
+  // para que la familia lo abra en su celu, con el chico al lado.
+  const regalarLlamada = () => {
+    setError("");
+    const nombreLimpio = nombre.trim();
+    const edadNum = parseInt(edad, 10);
+    if (!nombreLimpio || isNaN(edadNum) || edadNum < 1 || edadNum > 99) {
+      setError("Para mandar la llamada, completá primero el nombre y la edad.");
+      return;
+    }
+    const link = armarLinkRegalo(window.location.origin, {
+      nombre: nombreLimpio,
+      edad: edadNum,
+      genero,
+      estilo,
+      logro,
+      detalleExtra,
+      notaPadres,
+    });
+    if (!link) return;
+    const texto = `🎅 ¡Papá Noel quiere llamar a ${nombreLimpio.slice(0, 30)}! Abrí este link cuando esté con vos, subí el volumen y pasale el celu: ${link}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+  };
 
   const manejarInicio = async (e) => {
     e.preventDefault();
@@ -486,6 +511,18 @@ export default function HomePage() {
           >
             {cargando ? "Preparando llamada..." : "Iniciar llamada mágica"}
           </button>
+
+          <button
+            type="button"
+            onClick={regalarLlamada}
+            className="mt-3 min-h-[48px] w-full cursor-pointer touch-manipulation rounded-2xl border border-[#163829] bg-white px-5 py-3 text-sm font-bold text-[#163829] transition hover:bg-[#F4F8F5]"
+          >
+            🎁 ¿Vive lejos? Mandale la llamada por WhatsApp
+          </button>
+          <p className="mt-1.5 text-center text-[11px] leading-relaxed text-[#6B655E]">
+            Ideal para nietos, sobrinos o ahijados: la familia abre el link y
+            Papá Noel llama en su celu.
+          </p>
 
           <p className="mt-4 text-center text-xs text-[#57534E]">
             Experiencia interactiva con voz de inteligencia artificial. Sin
