@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const SEGURIDAD = [
   {
     titulo: "No promete regalos",
@@ -55,6 +57,40 @@ const PREGUNTAS = [
     r: "Porque es una llamada, como las de antes: el chico escucha la voz de Papá Noel y le contesta. Así no hace falta cámara y funciona con cualquier conexión.",
   },
 ];
+
+const EXTRAS = [
+  {
+    href: "/carta-a-papa-noel",
+    emoji: "✉️",
+    titulo: "Carta a Papá Noel para imprimir",
+    texto: "Completala con tus hijos o imprimila en blanco para escribirla a mano.",
+  },
+  {
+    href: "/como-hacer-que-papa-noel-llame",
+    emoji: "📋",
+    titulo: "Guía paso a paso",
+    texto: "Qué secretos cargar, a qué hora llamar y cómo grabar su reacción.",
+  },
+  {
+    href: "#formulario",
+    emoji: "🎁",
+    titulo: "Regalale la llamada a otra familia",
+    texto: "Para nietos, sobrinos o ahijados que viven lejos: se la mandás por WhatsApp.",
+  },
+];
+
+const JSON_LD_APP = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Papá Noel en Vivo",
+  url: "https://papa-noel-ai.vercel.app",
+  applicationCategory: "EntertainmentApplication",
+  operatingSystem: "Android, iOS, navegador web",
+  inLanguage: "es-AR",
+  description:
+    "Llamada en vivo por voz con Papá Noel para chicos de 3 a 10 años: los llama por su nombre y conoce sus secretos. Gratis y sin descargar nada.",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "ARS" },
+};
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -142,6 +178,33 @@ export default function SeccionesInfo() {
         </div>
       </section>
 
+      {/* Más para esta Navidad */}
+      <section>
+        <h2 className="text-center font-serif text-2xl font-semibold text-[#163829]">
+          Más magia para esta Navidad
+        </h2>
+        <div className="mt-5 grid gap-3">
+          {EXTRAS.map((e) => {
+            const contenido = (
+              <>
+                <span className="text-2xl" aria-hidden="true">{e.emoji}</span>
+                <span>
+                  <span className="block text-sm font-bold text-[#163829]">{e.titulo}</span>
+                  <span className="mt-0.5 block text-sm leading-relaxed text-[#57534E]">{e.texto}</span>
+                </span>
+              </>
+            );
+            const clase =
+              "flex items-start gap-3 rounded-2xl border border-[#E5DBC9] bg-white px-4 py-3.5 transition hover:bg-[#F4F8F5]";
+            return e.href.startsWith("#") ? (
+              <a key={e.href} href={e.href} className={clase}>{contenido}</a>
+            ) : (
+              <Link key={e.href} href={e.href} className={clase}>{contenido}</Link>
+            );
+          })}
+        </div>
+      </section>
+
       <div className="text-center">
         <a
           href="#formulario"
@@ -154,6 +217,10 @@ export default function SeccionesInfo() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_APP) }}
       />
     </div>
   );
