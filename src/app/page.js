@@ -211,6 +211,10 @@ export default function HomePage() {
             <img
               src="/papa-noel.webp"
               alt="Papá Noel"
+              width={600}
+              height={800}
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover object-top"
             />
           </div>
