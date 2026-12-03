@@ -67,6 +67,8 @@ function AvatarLlamada({ hablando, chico = false }) {
           <img
             src="/papa-noel.webp"
             alt="Papá Noel"
+            width={600}
+            height={800}
             onError={() => setSinFoto(true)}
             className="h-full w-full object-cover object-top"
           />
