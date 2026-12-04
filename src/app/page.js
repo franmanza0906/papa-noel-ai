@@ -60,9 +60,10 @@ export default function HomePage() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    router.prefetch("/llamada");
-  }, [router]);
+  // La pantalla de llamada pesa ~660 KB (voz en vivo). Se precarga recién
+  // cuando la familia empieza a completar el formulario, así quien solo mira
+  // la página no gasta datos del celu.
+  const precargarLlamada = () => router.prefetch("/llamada");
 
   // Código guardado de una compra anterior + si los packs están a la venta
   useEffect(() => {
@@ -272,6 +273,7 @@ export default function HomePage() {
       {/* Formulario principal */}
       <section id="formulario" className="relative z-20 mx-auto -mt-10 max-w-md scroll-mt-4 px-4 pb-12">
         <form
+          onFocusCapture={precargarLlamada}
           onSubmit={manejarInicio}
           className="rounded-[28px] border border-[#E5DBC9] bg-white p-6 shadow-[0_20px_50px_-24px_rgba(22,56,41,0.22)] sm:p-7"
         >
