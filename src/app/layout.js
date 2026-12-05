@@ -23,6 +23,7 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL("https://papa-noel-ai.vercel.app"),
+  alternates: { canonical: "/" },
   title: "Llamada de Papá Noel en vivo para tus hijos · Gratis y sin app",
   description:
     "Tus hijos hablan con Papá Noel en una llamada real por voz: sabe su nombre y sus secretos, y habla con acento argentino. Gratis, desde el celu y sin descargar ninguna app.",
