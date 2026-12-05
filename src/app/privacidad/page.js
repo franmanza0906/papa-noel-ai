@@ -4,6 +4,7 @@ export const metadata = {
   title: "Privacidad y seguridad · Papá Noel en Vivo",
   description:
     "Qué datos usa Papá Noel en Vivo, qué no guardamos y cómo cuidamos a los chicos durante la llamada.",
+  alternates: { canonical: "/privacidad" },
 };
 
 const SECCIONES = [
