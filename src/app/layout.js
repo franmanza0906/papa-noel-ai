@@ -54,7 +54,7 @@ export const metadata = {
 };
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${jakarta.variable}`}>
+    <html lang="es-AR" className={`${fraunces.variable} ${jakarta.variable}`}>
       <body className="min-h-[100dvh] bg-[#FAF6EF] font-sans text-[#1C1917] antialiased selection:bg-[#9E1B24] selection:text-white">
         {children}
         <Analytics />
