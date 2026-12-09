@@ -96,7 +96,9 @@ function ContenidoLlamada() {
   const [horaActual, setHoraActual] = useState("");
   const [esNavegadorInterno, setEsNavegadorInterno] = useState(false);
   const [linkCopiado, setLinkCopiado] = useState(false);
-  const [ofrecerPacks, setOfrecerPacks] = useState(false);
+  // Sin llamadas gratis (por celular o cupo del día): no tiene sentido "Reintentar"
+  const [sinCupo, setSinCupo] = useState(false);
+  const [packsALaVenta, setPacksALaVenta] = useState(false);
   const [llamadasRestantes, setLlamadasRestantes] = useState(null);
 
   const inicioLlamadaRef = useRef(null);
@@ -289,9 +291,16 @@ function ContenidoLlamada() {
       const data = await res.json();
 
       if (!res.ok || !data.signedUrl) {
-        setOfrecerPacks(
-          ["LIMITE_GRATIS", "SIN_CUPO", "PASE_INVALIDO"].includes(data.codigo)
+        const agotado = ["LIMITE_GRATIS", "SIN_CUPO", "PASE_INVALIDO"].includes(
+          data.codigo
         );
+        setSinCupo(agotado);
+        if (agotado) {
+          fetch("/api/packs")
+            .then((r) => r.json())
+            .then((d) => setPacksALaVenta(Boolean(d.activos)))
+            .catch(() => {});
+        }
         throw new Error(
           data.error || "No se pudo establecer conexión con el Polo Norte."
         );
@@ -712,7 +721,7 @@ function ContenidoLlamada() {
           <div className="relative z-10 flex w-full max-w-md flex-1 flex-col items-center justify-center p-5">
             <div className="w-full space-y-5 rounded-[28px] border border-white/10 bg-[#161212]/95 p-7 text-center shadow-2xl">
               <h2 className="font-serif text-2xl font-semibold text-white">
-                Mala señal en el Polo Norte
+                {sinCupo ? "Mensaje del Polo Norte" : "Mala señal en el Polo Norte"}
               </h2>
               <p className="text-sm leading-relaxed text-[#E5C287]">
                 {mensajeError}
@@ -728,7 +737,7 @@ function ContenidoLlamada() {
                       : "Copiar link para abrir en Chrome / Safari"}
                   </button>
                 )}
-                {ofrecerPacks && (
+                {sinCupo && packsALaVenta && (
                   <button
                     onClick={() => router.push("/packs")}
                     className="min-h-[50px] w-full cursor-pointer touch-manipulation rounded-2xl bg-[#163829] px-5 py-3.5 text-sm font-bold text-white transition"
@@ -736,12 +745,26 @@ function ContenidoLlamada() {
                     Ver packs de llamadas
                   </button>
                 )}
-                <button
-                  onClick={() => setEstado("entrante")}
-                  className="min-h-[50px] w-full cursor-pointer touch-manipulation rounded-2xl bg-[#9E1B24] px-5 py-3.5 text-sm font-bold text-white transition"
-                >
-                  Reintentar
-                </button>
+                {sinCupo && !packsALaVenta && (
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(
+                      "🎅 Mirá esto: Papá Noel llama en vivo a los chicos, los saluda por su nombre y es gratis. https://papa-noel-ai.vercel.app"
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[50px] w-full items-center justify-center rounded-2xl bg-[#163829] px-5 py-3.5 text-sm font-bold text-white transition"
+                  >
+                    🎁 Pasáselo a otra familia por WhatsApp
+                  </a>
+                )}
+                {!sinCupo && (
+                  <button
+                    onClick={() => setEstado("entrante")}
+                    className="min-h-[50px] w-full cursor-pointer touch-manipulation rounded-2xl bg-[#9E1B24] px-5 py-3.5 text-sm font-bold text-white transition"
+                  >
+                    Reintentar
+                  </button>
+                )}
                 <button
                   onClick={() => router.push("/")}
                   className="min-h-[46px] w-full cursor-pointer touch-manipulation rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-xs font-medium text-white/80 transition"
