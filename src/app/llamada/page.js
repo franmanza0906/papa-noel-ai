@@ -100,6 +100,8 @@ function ContenidoLlamada() {
   const [sinCupo, setSinCupo] = useState(false);
   const [packsALaVenta, setPacksALaVenta] = useState(false);
   const [llamadasRestantes, setLlamadasRestantes] = useState(null);
+  // Llamada de menos de 30 s: casi seguro no hubo charla (no se escuchó o se cortó)
+  const [fueCorta, setFueCorta] = useState(false);
 
   const inicioLlamadaRef = useRef(null);
   const avisoDespedidaEnviadoRef = useRef(false);
@@ -133,6 +135,7 @@ function ContenidoLlamada() {
     onDisconnect: () => {
       if (llamadaActivaRef.current) {
         llamadaActivaRef.current = false;
+        setFueCorta(Date.now() - (inicioLlamadaRef.current || 0) < 30000);
         sessionStorage.removeItem("datosPapaNoel");
         setEstado("finalizada");
       }
@@ -211,6 +214,7 @@ function ContenidoLlamada() {
     } catch {
       // Ignorar
     }
+    setFueCorta(Date.now() - (inicioLlamadaRef.current || 0) < 30000);
     sessionStorage.removeItem("datosPapaNoel");
     setEstado("finalizada");
   };
@@ -411,7 +415,26 @@ function ContenidoLlamada() {
             </p>
           )}
 
-          <CertificadoNinoBueno nombre={datos?.nombre} genero={datos?.genero} />
+          {fueCorta && (
+            <div className="mt-4 rounded-2xl border border-[#E5DBC9] bg-[#FAF6EF] px-4 py-3.5 text-left">
+              <p className="text-sm font-bold text-[#163829]">¿Se cortó muy rápido?</p>
+              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-sm leading-relaxed text-[#44403C]">
+                <li>Subí el volumen y buscá un lugar sin ruido.</li>
+                <li>Que hable cerca del celu cuando Papá Noel pregunta.</li>
+                <li>Si abriste el link desde Instagram o TikTok, abrilo en Chrome o Safari.</li>
+              </ul>
+              <button
+                onClick={() => setEstado("entrante")}
+                className="mt-3 min-h-[48px] w-full cursor-pointer touch-manipulation rounded-2xl bg-[#9E1B24] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#82151D]"
+              >
+                Volver a llamar
+              </button>
+            </div>
+          )}
+
+          {!fueCorta && (
+            <CertificadoNinoBueno nombre={datos?.nombre} genero={datos?.genero} />
+          )}
 
           <EncuestaFeedback
             edad={datos?.edad}
