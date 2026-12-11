@@ -101,8 +101,8 @@ export async function POST(request) {
       return NextResponse.json(
         {
           error:
-            "¡Papá Noel está muy ocupado envolviendo regalos ahora mismo! Probá de nuevo en unos días.",
-          codigo: "SIN_CUPO",
+            "¡Papá Noel está muy ocupado envolviendo regalos! Vuelve a atender llamadas en Nochebuena.",
+          codigo: "SIN_CREDITOS",
         },
         { status: 429 }
       );
