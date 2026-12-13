@@ -99,6 +99,8 @@ function ContenidoLlamada() {
   // Sin llamadas gratis (por celular o cupo del día): no tiene sentido "Reintentar"
   const [sinCupo, setSinCupo] = useState(false);
   const [packsALaVenta, setPacksALaVenta] = useState(false);
+  // Sin créditos de voz hasta que se renueve el plan (24/12): ofrecer Nochebuena
+  const [sinCreditos, setSinCreditos] = useState(false);
   const [llamadasRestantes, setLlamadasRestantes] = useState(null);
   // Llamada de menos de 30 s: casi seguro no hubo charla (no se escuchó o se cortó)
   const [fueCorta, setFueCorta] = useState(false);
@@ -295,7 +297,8 @@ function ContenidoLlamada() {
       const data = await res.json();
 
       if (!res.ok || !data.signedUrl) {
-        const agotado = ["LIMITE_GRATIS", "SIN_CUPO", "PASE_INVALIDO"].includes(
+        setSinCreditos(data.codigo === "SIN_CREDITOS");
+        const agotado = ["LIMITE_GRATIS", "SIN_CUPO", "SIN_CREDITOS", "PASE_INVALIDO"].includes(
           data.codigo
         );
         setSinCupo(agotado);
@@ -768,7 +771,13 @@ function ContenidoLlamada() {
                     Ver packs de llamadas
                   </button>
                 )}
-                {sinCupo && !packsALaVenta && (
+                {sinCreditos && (
+                  <AgendarNochebuena
+                    titulo="📅 Agendá la llamada de Nochebuena"
+                    texto="Te dejamos un recordatorio el 24 a las 21 h para que Papá Noel llame justo antes de repartir los regalos."
+                  />
+                )}
+                {sinCupo && !packsALaVenta && !sinCreditos && (
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(
                       "🎅 Mirá esto: Papá Noel llama en vivo a los chicos, los saluda por su nombre y es gratis. https://papa-noel-ai.vercel.app"
